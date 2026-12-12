@@ -11,12 +11,12 @@ class QLearningAgent:
         self.gamma = gamma
         self.epsilon = epsilon
         self.nums_actions = 4
-        self.q_table = np.zeros((rows*cols, self.nums_actions))
+        self.q_table = np.zeros((rows*cols*16, self.nums_actions))
 
     def get_state_idx(self, state):
 
-        row, col = state
-        return row*self.cols + col
+        row, col, up, down, left, right = state
+        return (row*self.cols + col)*16 + 8*up + 4*down + 2*left + right
 
     def choose_action(self, state):
 
